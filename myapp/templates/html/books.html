@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caută cărți - Comunitatea TW</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/books_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body class="api-body">
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav aria-label="Navigare principală">
+                <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'universities' %}">Facultăți</a>
+                <a href="{% url 'chatbot' %}">ChatBot</a>
+                <a href="{% url 'book_search' %}" aria-current="page">Cărți</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="api-main">
+        <section class="api-shell" aria-labelledby="page-title">
+            <div class="api-heading">
+                <h2 id="page-title">Caută cărți</h2>
+                <p>Scrie un titlu, un autor sau un subiect pentru a găsi cărți în catalogul Open Library.</p>
+            </div>
+
+            <form id="searchForm">
+                <label class="search-field" for="queryInput">
+                    Titlu, autor sau subiect
+                    <input id="queryInput" name="query" type="search" placeholder="De exemplu: Dracula" autocomplete="off">
+                </label>
+                <button id="searchBtn" type="submit">Caută</button>
+            </form>
+
+            <p id="status" role="status" aria-live="polite">Introdu un termen și apasă „Caută”.</p>
+            <section id="results" aria-label="Rezultatele căutării"></section>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Comunitatea de Tehnologii Web</p>
+            <p>Rezultatele sunt furnizate de Open Library.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'JS/books.js' %}"></script>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

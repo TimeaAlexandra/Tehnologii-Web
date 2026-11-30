@@ -1,0 +1,30 @@
+body {
+    background: linear-gradient(90deg, #3d6ca6, #214e76);
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 96px;
+    height: auto;
+    margin-bottom: 10px;
+    filter: brightness(0) invert(1);
+}
+
+.loader {
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-top-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

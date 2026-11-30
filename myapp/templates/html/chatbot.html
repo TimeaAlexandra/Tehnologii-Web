@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - Comunitatea TW</title>
+    <link rel="stylesheet" href="{% static 'CSS/chatbot_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+
+    <header class="chat-header">
+        <h2>ChatBot Interactiv</h2>
+        <a href="{% url 'home' %}" class="back-link">&larr; Înapoi la Acasă</a>
+        <a href="{% url 'book_search' %}" class="back-link">Cărți</a>
+    </header>
+
+    <div class="chat-container" id="chat-container"></div>
+
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Scrie varianta ta (a, b sau c)..." autocomplete="off" required>
+        <button type="submit">Trimite</button>
+    </form>
+
+    <script src="{% static 'JS/chatbot_js.js' %}"></script>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

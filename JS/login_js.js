@@ -2,6 +2,7 @@ let loginForm = document.getElementById("loginForm");
 let emailInput = document.getElementById("email");
 let passwordInput = document.getElementById("password");
 
+if (loginForm && emailInput && passwordInput) {
 loginForm.addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -25,5 +26,6 @@ loginForm.addEventListener("submit", function(e) {
     }
 
     alert("Login reusit!");
-    window.location.href = "home.html";
+    window.location.href = loginForm.dataset.successUrl || "home.html";
 });
+}
