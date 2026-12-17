@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lasă o recenzie - Comunitatea TW</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
+</head>
+<body>
+    <header><div class="container"><h1>Comunitatea de Tehnologii Web 2025</h1><nav><a href="{% url 'home' %}">Acasă</a></nav></div></header>
+    <main class="review-page"><section class="review-form-card">
+        <h2>Lasă o recenzie</h2>
+        <p>Spune-ne ce părere ai despre site.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn" type="submit">Trimite recenzia</button>
+        </form>
+        <a class="back-link" href="{% url 'home' %}">Înapoi la pagina principală</a>
+    </section></main>
+    <footer><div class="container"><p>&copy; 2025 Comunitatea de Tehnologii Web</p></div></footer>
+</body>
+</html>

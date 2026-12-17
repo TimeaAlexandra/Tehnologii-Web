@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} - Comunitatea TW</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/posts_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav aria-label="Navigare principală"><a href="{% url 'home' %}">Acasă</a></nav>
+        </div>
+    </header>
+    <main class="post-detail-page">
+        <article class="post-detail">
+            <p class="post-date">Publicat la {{ post.post_date|date:"d.m.Y" }}</p>
+            <h2>{{ post.title }}</h2>
+            {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-detail-image">{% endif %}
+            <div class="post-content">{{ post.paragraph|linebreaks }}</div>
+            {% if post.more_details_for_the_dedicated_page %}
+                <section class="post-extra-details" aria-label="Detalii suplimentare">
+                    {{ post.more_details_for_the_dedicated_page|linebreaks }}
+                </section>
+            {% endif %}
+            <a class="back-link" href="{% url 'home' %}">← Înapoi la pagina principală</a>
+        </article>
+    </main>
+    <footer><div class="container"><p>&copy; 2025 Comunitatea de Tehnologii Web</p></div></footer>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

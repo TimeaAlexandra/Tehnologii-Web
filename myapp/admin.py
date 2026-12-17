@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# În acest laborator nu există modele proprii de administrat.
+from .models import Post, Review
+
+admin.site.register(Review)
+admin.site.register(Post)

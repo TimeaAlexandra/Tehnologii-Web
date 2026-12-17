@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Șterge recenzia - Comunitatea TW</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
+</head>
+<body>
+    <header><div class="container"><h1>Comunitatea de Tehnologii Web 2025</h1><nav><a href="{% url 'home' %}">Acasă</a></nav></div></header>
+    <main class="review-page"><section class="review-form-card">
+        <h2>Șterge recenzia</h2>
+        <p>Sigur vrei să ștergi recenzia trimisă de <strong>{{ review.email }}</strong>?</p>
+        <blockquote>{{ review.comment }}</blockquote>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn delete-button" type="submit">Da, șterge recenzia</button>
+        </form>
+        <a class="back-link" href="{% url 'home' %}">Anulează și revino</a>
+    </section></main>
+    <footer><div class="container"><p>&copy; 2025 Comunitatea de Tehnologii Web</p></div></footer>
+</body>
+</html>

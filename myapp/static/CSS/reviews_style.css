@@ -1,0 +1,44 @@
+.reviews {
+    margin-top: 40px;
+    padding: 28px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
+}
+
+.reviews-heading, .review-meta, .review-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.reviews-heading { margin-bottom: 20px; }
+.reviews-heading h2 { margin-bottom: 6px; }
+.reviews-heading p, .empty-reviews { color: #555; }
+.review-list { list-style: none; display: grid; gap: 14px; }
+.review-card { padding: 18px; border: 1px solid #e3e6e9; border-radius: 9px; }
+.review-meta time { color: #68727b; font-size: 13px; }
+.review-rating { margin: 10px 0 6px; color: #805500; font-weight: bold; }
+.review-comment { line-height: 1.55; overflow-wrap: anywhere; }
+.review-actions { justify-content: flex-start; margin-top: 14px; }
+.review-actions a, .back-link { color: #73500e; font-weight: bold; }
+
+.review-page { flex: 1; padding: 50px 20px; }
+.review-form-card { width: min(100%, 620px); margin: 0 auto; padding: 30px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,.08); }
+.review-form-card h2 { margin-bottom: 10px; }
+.review-form-card > p { margin-bottom: 20px; line-height: 1.5; }
+.review-form-card form p { margin: 18px 0; }
+.review-form-card label { display: block; margin-bottom: 7px; font-weight: bold; }
+.review-form-card input, .review-form-card select, .review-form-card textarea { width: 100%; padding: 11px; border: 1px solid #aeb6bd; border-radius: 6px; font: inherit; }
+.review-form-card textarea { resize: vertical; }
+.review-form-card .btn { border: 0; cursor: pointer; }
+.review-form-card .delete-button { background: #8d2930; color: white; }
+.review-form-card blockquote { margin: 16px 0; padding: 12px; border-left: 3px solid #e5a93c; background: #f7f8f9; overflow-wrap: anywhere; }
+.back-link { display: inline-block; margin-top: 20px; }
+
+@media (max-width: 600px) {
+    .reviews { padding: 20px; }
+    .reviews-heading, .review-meta { align-items: flex-start; flex-direction: column; }
+    .review-form-card { padding: 22px; }
+}
